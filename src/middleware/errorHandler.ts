@@ -7,7 +7,7 @@ export const errorHandler = (
   res: Response,
   next: NextFunction
 ): void => {
-  logger.error('Unhandled error:', error);
+  logger.error('Unhandled error:', {error});
 
   res.status(500).json({
     success: false,

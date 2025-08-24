@@ -24,7 +24,7 @@ export class UserService {
       logger.info(`User created successfully: ${user._id}`);
       return this.transformToResponse(user);
     } catch (error) {
-      logger.error('Error in createUser service:', error);
+      logger.error('Error in createUser service:', {error});
       throw error;
     }
   }
@@ -37,7 +37,7 @@ export class UserService {
       }
       return this.transformToResponse(user);
     } catch (error) {
-      logger.error('Error in getUserById service:', error);
+      logger.error('Error in getUserById service:', {error});
       throw error;
     }
   }
@@ -54,7 +54,7 @@ export class UserService {
         totalPages
       };
     } catch (error) {
-      logger.error('Error in getAllUsers service:', error);
+      logger.error('Error in getAllUsers service:', {error});
       throw error;
     }
   }
@@ -77,7 +77,7 @@ export class UserService {
       logger.info(`User updated successfully: ${user._id}`);
       return this.transformToResponse(user);
     } catch (error) {
-      logger.error('Error in updateUser service:', error);
+      logger.error('Error in updateUser service:', {error});
       throw error;
     }
   }
@@ -90,7 +90,7 @@ export class UserService {
       }
       logger.info(`User deleted successfully: ${id}`);
     } catch (error) {
-      logger.error('Error in deleteUser service:', error);
+      logger.error('Error in deleteUser service:', {error});
       throw error;
     }
   }
@@ -113,7 +113,7 @@ export class UserService {
             skipped++;
           }
         } catch (error) {
-          logger.warn(`Failed to import user ${externalUser.id}:`, error);
+          logger.warn(`Failed to import user ${externalUser.id}:`, {error});
           skipped++;
         }
       }
@@ -121,7 +121,7 @@ export class UserService {
       logger.info(`User sync completed: ${imported} imported, ${skipped} skipped`);
       return { imported, skipped };
     } catch (error) {
-      logger.error('Error in syncUsersFromExternalApi service:', error);
+      logger.error('Error in syncUsersFromExternalApi service:', {error});
       throw error;
     }
   }
@@ -140,7 +140,7 @@ export class UserService {
 
       return this.transformToResponse(user);
     } catch (error) {
-      logger.error('Error in getUserFromExternalApi service:', error);
+      logger.error('Error in getUserFromExternalApi service:', {error});
       throw error;
     }
   }

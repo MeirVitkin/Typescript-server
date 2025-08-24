@@ -8,7 +8,7 @@ export class UserRepository {
       const user = new User(userData);
       return await user.save();
     } catch (error) {
-      logger.error('Error creating user in database:', error);
+      logger.error('Error creating user in database:', {error});
       throw error;
     }
   }
@@ -17,7 +17,7 @@ export class UserRepository {
     try {
       return await User.findById(id);
     } catch (error) {
-      logger.error('Error finding user by id:', error);
+      logger.error('Error finding user by id:', {error});
       throw error;
     }
   }
@@ -26,7 +26,7 @@ export class UserRepository {
     try {
       return await User.findOne({ email });
     } catch (error) {
-      logger.error('Error finding user by email:', error);
+      logger.error('Error finding user by email:', {error});
       throw error;
     }
   }
@@ -40,7 +40,7 @@ export class UserRepository {
       ]);
       return { users, total };
     } catch (error) {
-      logger.error('Error finding all users:', error);
+      logger.error('Error finding all users:', {error});
       throw error;
     }
   }
@@ -53,7 +53,7 @@ export class UserRepository {
         { new: true, runValidators: true }
       );
     } catch (error) {
-      logger.error('Error updating user:', error);
+      logger.error('Error updating user:', {error});
       throw error;
     }
   }
@@ -62,7 +62,7 @@ export class UserRepository {
     try {
       return await User.findByIdAndDelete(id);
     } catch (error) {
-      logger.error('Error deleting user:', error);
+      logger.error('Error deleting user:', {error});
       throw error;
     }
   }
@@ -71,7 +71,7 @@ export class UserRepository {
     try {
       return await User.findOne({ externalId });
     } catch (error) {
-      logger.error('Error finding user by external id:', error);
+      logger.error('Error finding user by external id:', {error});
       throw error;
     }
   }
@@ -91,7 +91,7 @@ export class UserRepository {
       const user = new User(userData);
       return await user.save();
     } catch (error) {
-      logger.error('Error creating user from external data:', error);
+      logger.error('Error creating user from external data:', {error});
       throw error;
     }
   }

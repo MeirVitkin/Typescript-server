@@ -22,7 +22,7 @@ export class ExternalApiService {
         return config;
       },
       (error) => {
-        logger.error('External API Request Error:', error);
+        logger.error('External API Request Error:', {error});
         return Promise.reject(error);
       }
     );
@@ -45,7 +45,7 @@ export class ExternalApiService {
       const response = await this.api.get<IExternalUser[]>('/users');
       return response.data;
     } catch (error) {
-      logger.error('Error fetching users from external API:', error);
+      logger.error('Error fetching users from external API:', {error});
       throw new Error('Failed to fetch users from external API');
     }
   }
@@ -55,7 +55,7 @@ export class ExternalApiService {
       const response = await this.api.get<IExternalUser>(`/users/${id}`);
       return response.data;
     } catch (error) {
-      logger.error(`Error fetching user ${id} from external API:`, error);
+      logger.error(`Error fetching user ${id} from external API:`, {error});
       throw new Error(`Failed to fetch user ${id} from external API`);
     }
   }
@@ -65,7 +65,7 @@ export class ExternalApiService {
       const response = await this.api.post<IExternalUser>('/users', userData);
       return response.data;
     } catch (error) {
-      logger.error('Error creating user in external API:', error);
+      logger.error('Error creating user in external API:', {error});
       throw new Error('Failed to create user in external API');
     }
   }

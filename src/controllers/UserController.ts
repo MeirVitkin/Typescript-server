@@ -31,7 +31,7 @@ export class UserController {
         message: 'User created successfully'
       } as IApiResponse<typeof user>);
     } catch (error) {
-      logger.error('Error in createUser controller:', error);
+      logger.error('Error in createUser controller:', {error});
       const message = error instanceof Error ? error.message : 'Internal server error';
       res.status(error instanceof Error && error.message.includes('already exists') ? 409 : 500).json({
         success: false,
@@ -59,7 +59,7 @@ export class UserController {
         data: user
       } as IApiResponse<typeof user>);
     } catch (error) {
-      logger.error('Error in getUserById controller:', error);
+      logger.error('Error in getUserById controller:', {error});
       const message = error instanceof Error ? error.message : 'Internal server error';
       res.status(error instanceof Error && error.message === 'User not found' ? 404 : 500).json({
         success: false,
@@ -88,7 +88,7 @@ export class UserController {
         data: result
       } as IApiResponse<typeof result>);
     } catch (error) {
-      logger.error('Error in getAllUsers controller:', error);
+      logger.error('Error in getAllUsers controller:', {error});
       res.status(500).json({
         success: false,
         error: 'Internal server error'
@@ -126,7 +126,7 @@ export class UserController {
         message: 'User updated successfully'
       } as IApiResponse<typeof user>);
     } catch (error) {
-      logger.error('Error in updateUser controller:', error);
+      logger.error('Error in updateUser controller:', {error});
       const message = error instanceof Error ? error.message : 'Internal server error';
       const statusCode = error instanceof Error ? 
         (error.message === 'User not found' ? 404 : 
@@ -158,7 +158,7 @@ export class UserController {
         message: 'User deleted successfully'
       } as IApiResponse<null>);
     } catch (error) {
-      logger.error('Error in deleteUser controller:', error);
+      logger.error('Error in deleteUser controller:', {error});
       const message = error instanceof Error ? error.message : 'Internal server error';
       res.status(error instanceof Error && error.message === 'User not found' ? 404 : 500).json({
         success: false,
@@ -177,7 +177,7 @@ export class UserController {
         message: 'User synchronization completed'
       } as IApiResponse<typeof result>);
     } catch (error) {
-      logger.error('Error in syncUsers controller:', error);
+      logger.error('Error in syncUsers controller:', {error});
       res.status(500).json({
         success: false,
         error: 'Failed to synchronize users'
@@ -204,7 +204,7 @@ export class UserController {
         data: user
       } as IApiResponse<typeof user>);
     } catch (error) {
-      logger.error('Error in getUserFromExternal controller:', error);
+      logger.error('Error in getUserFromExternal controller:', {error});
       res.status(500).json({
         success: false,
         error: 'Failed to fetch user from external API'

@@ -73,7 +73,7 @@ class Server {
         logger.info(`👥 Users API: http://localhost:${this.port}/api/users`);
       });
     } catch (error) {
-      logger.error('Failed to start server:', error);
+      logger.error('Failed to start server:', {error});
       process.exit(1);
     }
   }
@@ -85,7 +85,7 @@ class Server {
       await mongoose.connection.close();
       logger.info('Database connection closed');
     } catch (error) {
-      logger.error('Error stopping server:', error);
+      logger.error('Error stopping server:', {error});
     }
   }
 }
@@ -108,7 +108,7 @@ process.on('SIGINT', async () => {
 });
 
 process.on('unhandledRejection', (reason, promise) => {
-  logger.error('Unhandled Rejection at:', promise, 'reason:', reason);
+  logger.error('Unhandled Rejection at:',{ promise, 'reason:': reason});
   process.exit(1);
 });
 
